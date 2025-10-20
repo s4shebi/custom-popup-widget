@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custom Popup Widget</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background: #f5f5f5;
+        }
+        .widget-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+<div class="widget-container">
+    <h2>Custom Popup Widget</h2>
+    <p>This widget will display organization details when features are clicked on the map.</p>
+    <div id="map-container" style="height: 300px; background: #e9ecef; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #666;">
+        Map will appear here when embedded in Experience Builder
+    </div>
+    <div id="popup-content" style="margin-top: 15px; padding: 15px; background: #f8f9fa; border-radius: 4px; display: none;">
+        <!-- Popup content will appear here -->
+    </div>
+</div>
+
+<script>
+    // Simple communication with Experience Builder
+    window.addEventListener('message', function(event) {
+        if (event.data.type === 'EXB_INIT') {
+            console.log('Widget initialized by Experience Builder');
+            document.getElementById('map-container').innerHTML = '<p>Connected to Experience Builder Map</p>';
+        }
+    });
+
+    // Send ready message to parent (Experience Builder)
+    window.parent.postMessage({
+        type: 'WIDGET_READY',
+        widget: 'custom-popup'
+    }, '*');
+</script>
+</body>
+</html>
