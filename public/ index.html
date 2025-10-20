@@ -4,48 +4,111 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Custom Popup Widget</title>
+    <link rel="stylesheet" href="https://js.arcgis.com/4.26/esri/themes/light/main.css">
+    <script src="https://js.arcgis.com/4.26/"></script>
     <style>
         body {
-            font-family: Arial, sans-serif;
-            margin: 20px;
-            background: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
         }
         .widget-container {
             background: white;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            max-width: 400px;
+            max-width: 500px;
             margin: 0 auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        .logo {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        .status {
+            background: #28a745;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            display: inline-block;
+            margin: 10px 0;
+            font-weight: 600;
+        }
+        .instructions {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .url-box {
+            background: #e9ecef;
+            padding: 10px;
+            border-radius: 6px;
+            font-family: monospace;
+            margin: 15px 0;
+            word-break: break-all;
         }
     </style>
 </head>
 <body>
 <div class="widget-container">
-    <h2>Custom Popup Widget</h2>
-    <p>This widget will display organization details when features are clicked on the map.</p>
-    <div id="map-container" style="height: 300px; background: #e9ecef; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #666;">
-        Map will appear here when embedded in Experience Builder
+    <div class="logo">🗺️</div>
+    <h1>Custom Popup Widget</h1>
+    <div class="status">✅ Successfully Deployed</div>
+
+    <div class="instructions">
+        <h3>How to use in ArcGIS Experience Builder:</h3>
+        <ol>
+            <li>Add an <strong>"Embed"</strong> widget</li>
+            <li>Set the URL to this page</li>
+            <li>Configure size: <strong>400px x 600px</strong></li>
+            <li>Connect to your map widget</li>
+        </ol>
     </div>
-    <div id="popup-content" style="margin-top: 15px; padding: 15px; background: #f8f9fa; border-radius: 4px; display: none;">
-        <!-- Popup content will appear here -->
+
+    <div class="url-box" id="currentUrl"></div>
+
+    <p>This widget will display detailed organization information when users click on map features.</p>
+
+    <div id="map-container" style="height: 250px; background: #f8f9fa; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #6c757d; margin: 20px 0;">
+        <div>Map integration will work when embedded in Experience Builder</div>
+    </div>
+
+    <div style="font-size: 12px; color: #6c757d; margin-top: 20px;">
+        Custom Popup Widget v1.0 • Built with React & ArcGIS JS API
     </div>
 </div>
 
 <script>
-    // Simple communication with Experience Builder
+    // Display current URL
+    document.getElementById('currentUrl').textContent = window.location.href;
+
+    // Communication with Experience Builder
     window.addEventListener('message', function(event) {
+        console.log('Message received from Experience Builder:', event.data);
+
         if (event.data.type === 'EXB_INIT') {
-            console.log('Widget initialized by Experience Builder');
-            document.getElementById('map-container').innerHTML = '<p>Connected to Experience Builder Map</p>';
+            document.getElementById('map-container').innerHTML =
+                '<div style="color: #28a745; font-weight: 600;">✅ Connected to Experience Builder</div>';
         }
     });
 
-    // Send ready message to parent (Experience Builder)
+    // Notify Experience Builder that widget is ready
     window.parent.postMessage({
         type: 'WIDGET_READY',
-        widget: 'custom-popup'
+        widget: 'custom-popup',
+        version: '1.0.0',
+        capabilities: ['map-click', 'feature-info']
     }, '*');
+
+    console.log('Custom Popup Widget loaded successfully!');
 </script>
 </body>
 </html>
